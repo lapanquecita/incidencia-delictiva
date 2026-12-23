@@ -17,7 +17,7 @@ import plotly.graph_objects as go
 
 
 # La fecha en la que los datos fueron recopilados.
-FECHA_FUENTE = "noviembre 2026"
+FECHA_FUENTE = "diciembre 2026"
 
 # Todas las gráficas de este script
 # van a compartir el mismo esquema de colores.

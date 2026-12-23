@@ -21,7 +21,7 @@ from statsmodels.tsa.seasonal import STL
 
 
 # La fecha en la que los datos fueron recopilados.
-FECHA_FUENTE = "noviembre 2026"
+FECHA_FUENTE = "diciembre 2026"
 
 # Todas las gráficas de este script
 # van a compartir el mismo esquema de colores.
@@ -469,14 +469,10 @@ def comparacion_interanual(primer_año, segundo_año, delito):
     df["texto_pos"] = df["ratio"].apply(lambda x: "inside" if x >= 0.7 else "outside")
 
     # Vamos a crear nuestra propia escala con 13 intervalos.
-    ticks = np.linspace(valor_max, -valor_max, 13)
+    ticks = np.linspace(valor_max, -valor_max, 15)[1:-1]
     etiquetas = np.sign(ticks) * np.expm1(np.abs(ticks)) * 100
 
-    # Abreviamos cambios porcentaules mayore s a 1,000.
-    etiquetas = [
-        f"{item / 1000:,.1f}k%" if abs(item) >= 1000 else f"{item:,.0f}%"
-        for item in etiquetas
-    ]
+    etiquetas = [f"{item:,.0f}%" if item != "0%" else 0 for item in etiquetas]
 
     fig = go.Figure()
 
@@ -488,7 +484,7 @@ def comparacion_interanual(primer_año, segundo_año, delito):
             textposition=df["texto_pos"],
             textfont_color="#FFFFFF",
             orientation="h",
-            marker_color=df["cambio"],
+            marker_color=df["log"],
             marker_colorscale="geyser",
             marker_cmid=0,
             marker_line_width=0,

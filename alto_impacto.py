@@ -48,13 +48,13 @@ DELITOS = {
 }
 
 # Esta constante es usada para definir que mes será comparado.
-MES_REFERENCIA = "2026-10-01"
+MES_REFERENCIA = "2026-11-01"
 
 # El mes que se mostrará en el título.
-MES = "octubre"
+MES = "noviembre"
 
 # El mes que se mostrará en la anotación de la fuente.
-MES_FUENTE = "noviembre"
+MES_FUENTE = "diciembre"
 
 
 # Estas abreviaciones serán usadas para el eje horizontal.
